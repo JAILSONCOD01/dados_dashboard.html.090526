@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>BI Intelligence · Equipe Azul 2025/2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-chart-financial@0.2.1/dist/chartjs-chart-financial.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/luxon@3.4.4/build/global/luxon.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1.3.1/dist/chartjs-adapter-luxon.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ─────────────────────────────────── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;font-size:16px;}
+
+/* ── CORES FIÉIS À IMAGEM ──────────────────── */
+:root{
+  --bg:        #090d1a;
+  --bg2:       #0d1224;
+  --card:      #111827;
+  --card2:     #0f172a;
+  --border:    rgba(255,255,255,0.07);
+  --border2:   rgba(255,255,255,0.12);
+  --green:     #22c55e;
+  --green2:    #16a34a;
+  --blue:      #3b82f6;
+  --blue2:     #1d4ed8;
+  --cyan:      #06b6d4;
+  --violet:    #8b5cf6;
+  --gold:      #f59e0b;
+  --pink:      #ec4899;
+  --red:       #ef4444;
+  --teal:      #14b8a6;
+  --orange:    #f97316;
+  --muted:     rgba(255,255,255,0.45);
+  --soft:      rgba(255,255,255,0.72);
+  --r:         12px;
+  --r2:        8px;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:#fff;
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── SCROLLBAR ─────────────────────────────── */
+::-webkit-scrollbar{width:3px;height:3px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:3px;}
+
+/* ── HEADER ────────────────────────────────── */
+.header{
+  background:linear-gradient(135deg,rgba(13,18,36,0.98) 0%,rgba(17,24,39,0.98) 100%);
+  border-bottom:1px solid rgba(59,130,246,0.18);
+  padding:0;
+  position:sticky;top:0;z-index:100;
+  overflow:hidden;
+}
+.header::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 80% at 10% 50%,rgba(59,130,246,0.10) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 80% at 90% 50%,rgba(34,197,94,0.07) 0%,transparent 60%);
+}
+.header-inner{
+  position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:14px 16px 12px;gap:5px;text-align:center;
+}
+.header-brand{display:flex;align-items:center;justify-content:center;gap:10px;}
+.header-logo{
+  width:38px;height:38px;border-radius:10px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--blue),var(--violet,#8b5cf6));
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+  box-shadow:0 0 16px rgba(59,130,246,0.5);
+}
+.header-texts{min-width:0;}
+.header-title{
+  font-size:clamp(14px,4vw,18px);
+  font-weight:900;letter-spacing:-.3px;
+  color:#fff;line-height:1.25;
+}
+.header-sub{
+  font-size:clamp(11px,3vw,13px);color:var(--muted);
+  margin-top:2px;
+}
+.header-right{
+  display:flex;align-items:center;justify-content:center;
+  gap:8px;margin-top:2px;
+}
+.header-live{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 12px;border-radius:20px;
+  background:rgba(34,197,94,0.13);border:1px solid rgba(34,197,94,0.28);
+  font-size:11px;font-weight:700;color:var(--green);letter-spacing:.5px;
+  white-space:nowrap;
+}
+.header-live::before{
+  content:'';width:7px;height:7px;border-radius:50%;background:var(--green);
+  animation:pulse 1.4s ease infinite;flex-shrink:0;
+}
+.header-date-pill{
+  display:inline-flex;
+  padding:4px 12px;border-radius:20px;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);
+  font-size:11px;color:var(--muted);white-space:nowrap;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+
+/* ── NAV TABS ──────────────────────────────── */
+.nav{
+  display:flex;background:var(--card2);
+  border-bottom:1px solid var(--border);
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+}
+.nav::-webkit-scrollbar{display:none;}
+.nav-btn{
+  flex:1;min-width:80px;padding:10px 6px;
+  font-size:12px;font-weight:600;color:var(--muted);
+  border:none;background:none;cursor:pointer;
+  border-bottom:2px solid transparent;
+  transition:.18s;white-space:nowrap;
+  font-family:'Inter',sans-serif;
+}
+.nav-btn.active{color:var(--green);border-bottom-color:var(--green);}
+.nav-btn:hover:not(.active){color:var(--soft);}
+
+/* ── VIEWS ─────────────────────────────────── */
+.view{display:none;padding:12px 12px 80px;}
+.view.active{display:block;}
+
+/* ── SECTION LABEL ─────────────────────────── */
+.sec{
+  font-size:10.5px;font-weight:700;letter-spacing:.7px;
+  text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;gap:8px;
+  margin:16px 0 8px;
+}
+.sec::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* ── KPI CARDS ─────────────────────────────── */
+.kpi-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;margin-bottom:4px;
+}
+@media(min-width:600px){.kpi-grid{grid-template-columns:repeat(4,1fr);}}
+@media(min-width:900px){.kpi-grid{grid-template-columns:repeat(6,1fr);}}
+
+.kpi{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:12px 12px 10px;
+  position:relative;overflow:hidden;
+  transition:.18s;cursor:default;
+}
+.kpi::before{
+  content:'';position:absolute;inset:0;
+  background:var(--kpi-glow,rgba(34,197,94,0.04));
+  pointer-events:none;
+}
+.kpi:hover{border-color:var(--border2);transform:translateY(-1px);}
+.kpi-icon{font-size:18px;margin-bottom:6px;display:block;}
+.kpi-label{font-size:10px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase;margin-bottom:3px;}
+.kpi-val{font-size:18px;font-weight:800;line-height:1;color:var(--green);}
+.kpi-val.blue{color:var(--blue);}
+.kpi-val.gold{color:var(--gold);}
+.kpi-val.cyan{color:var(--cyan);}
+.kpi-val.pink{color:var(--pink);}
+.kpi-val.violet{color:var(--violet);}
+.kpi-sub{font-size:10px;color:var(--muted);margin-top:3px;}
+.kpi-bar{height:2px;border-radius:2px;margin-top:8px;background:rgba(255,255,255,0.06);}
+.kpi-bar-fill{height:2px;border-radius:2px;transition:width .9s ease;}
+
+/* ── INSIGHT BOX ───────────────────────────── */
+.insight{
+  background:var(--card);border:1px solid rgba(59,130,246,0.2);
+  border-left:3px solid var(--blue);border-radius:var(--r);
+  padding:12px 14px;margin-bottom:4px;
+  font-size:12px;color:var(--soft);line-height:1.65;
+}
+.insight strong{color:#fff;}
+.insight-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.i-chip{
+  padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;
+  border:1px solid;
+}
+.i-chip.g{background:rgba(34,197,94,0.1); border-color:rgba(34,197,94,0.3); color:var(--green);}
+.i-chip.b{background:rgba(59,130,246,0.1);border-color:rgba(59,130,246,0.3);color:var(--blue);}
+.i-chip.y{background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.3);color:var(--gold);}
+.i-chip.r{background:rgba(239,68,68,0.1); border-color:rgba(239,68,68,0.3); color:var(--red);}
+
+/* ── COUNTDOWN ─────────────────────────────── */
+.cd{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:12px 14px;
+  margin-bottom:4px;
+}
+.cd-title{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.cd-name{font-size:14px;font-weight:700;margin-bottom:10px;color:var(--gold);}
+.cd-row{display:flex;gap:8px;}
+.cd-box{
+  flex:1;background:rgba(255,255,255,0.04);border:1px solid var(--border);
+  border-radius:var(--r2);padding:8px 4px;text-align:center;
+}
+.cd-num{font-size:20px;font-weight:900;color:var(--gold);line-height:1;}
+.cd-lab{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:2px;}
+
+/* ── CHART CARD ────────────────────────────── */
+.cc{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);padding:14px 12px 10px;
+  margin-bottom:8px;
+}
+.cc-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+.cc-title{font-size:13px;font-weight:700;color:#fff;}
+.cc-sub{font-size:10px;color:var(--muted);margin-top:2px;}
+.cc-badge{
+  font-size:9px;font-weight:700;padding:3px 8px;
+  border-radius:20px;letter-spacing:.4px;flex-shrink:0;
+}
+.cc-badge.g{background:rgba(34,197,94,0.13);color:var(--green);}
+.cc-badge.b{background:rgba(59,130,246,0.13);color:var(--blue);}
+.cc-badge.y{background:rgba(245,158,11,0.13);color:var(--gold);}
+.cc-badge.c{background:rgba(6,182,212,0.13); color:var(--cyan);}
+.cc-badge.p{background:rgba(236,72,153,0.13);color:var(--pink);}
+.cc-badge.v{background:rgba(139,92,246,0.13);color:var(--violet);}
+.cc-wrap{position:relative;width:100%;}
+.cc-wrap canvas{width:100%!important;display:block;}
+
+/* ── 2 COL GRID ────────────────────────────── */
+.grid2{display:grid;grid-template-columns:1fr;gap:8px;}
+@media(min-width:640px){.grid2{grid-template-columns:1fr 1fr;}}
+@media(min-width:1024px){.grid2{grid-template-columns:1fr 1fr 1fr;}}
+
+/* ── FILTRO ────────────────────────────────── */
+.filtro-bar{
+  display:flex;align-items:center;gap:8px;
+  flex-wrap:wrap;margin-bottom:8px;
+}
+.filtro-label{font-size:11px;color:var(--muted);}
+select{
+  padding:7px 12px;border-radius:var(--r2);
+  border:1px solid var(--border2);
+  background:var(--card);color:#fff;
+  font-size:12px;cursor:pointer;outline:none;
+  appearance:none;-webkit-appearance:none;
+  font-family:'Inter',sans-serif;
+}
+select:focus{border-color:var(--blue);}
+select option{background:#0d1224;}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;}
+.chip{
+  padding:5px 11px;border-radius:20px;font-size:11px;font-weight:600;
+  border:1px solid var(--border2);background:rgba(255,255,255,0.04);
+  color:var(--muted);cursor:pointer;transition:.15s;
+}
+.chip.active{background:rgba(34,197,94,0.15);border-color:rgba(34,197,94,0.4);color:var(--green);}
+.chip:hover:not(.active){background:rgba(255,255,255,0.07);color:#fff;}
+
+/* ── TABLE ─────────────────────────────────── */
+.tbl-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--r);overflow:hidden;margin-bottom:8px;
+}
+.tbl-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 14px 10px;border-bottom:1px solid var(--border);
+  flex-wrap:wrap;gap:8px;
+}
+.tbl-title{font-size:13px;font-weight:700;}
+.tbl-search{
+  padding:6px 12px;border-radius:var(--r2);
+  border:1px solid var(--border2);background:rgba(255,255,255,0.04);
+  color:#fff;font-size:12px;outline:none;
+  width:min(160px,100%);font-family:'Inter',sans-serif;
+}
+.tbl-search:focus{border-color:var(--blue);}
+.tbl-count{
+  font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;
+  background:rgba(59,130,246,0.13);color:var(--blue);
+}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:520px;}
+thead tr{background:rgba(0,0,0,0.3);}
+th{
+  padding:9px 11px;text-align:center;font-size:10px;font-weight:700;
+  color:var(--muted);text-transform:uppercase;letter-spacing:.5px;
+  cursor:pointer;user-select:none;white-space:nowrap;
+}
+th:hover{color:var(--soft);}
+th.asc::after{content:' ↑';color:var(--green);}
+th.desc::after{content:' ↓';color:var(--red);}
+td{
+  padding:10px 11px;text-align:center;
+  border-top:1px solid rgba(255,255,255,0.035);
+  white-space:nowrap;
+}
+tbody tr{transition:.13s;cursor:pointer;}
+tbody tr:hover{background:rgba(59,130,246,0.07);}
+.tag{
+  display:inline-block;padding:3px 8px;
+  border-radius:20px;font-size:10px;font-weight:700;
+}
+.tag.h{background:rgba(34,197,94,0.13); color:var(--green);}
+.tag.m{background:rgba(245,158,11,0.13);color:var(--gold);}
+.tag.l{background:rgba(239,68,68,0.13); color:var(--red);}
+.tag.p{background:rgba(255,255,255,0.06);color:var(--muted);}
+
+/* ── RANKING ────────────────────────────────── */
+.rank-list{display:flex;flex-direction:column;gap:6px;}
+.rank-item{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 11px;border-radius:var(--r2);
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  transition:.13s;cursor:pointer;
+}
+.rank-item:hover{background:rgba(59,130,246,0.06);}
+.rank-n{
+  width:20px;height:20px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:800;
+}
+.rank-info{flex:1;min-width:0;}
+.rank-name{font-size:11.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rank-sub{font-size:10px;color:var(--muted);}
+.rank-bar-w{width:60px;}
+.rank-bg{height:4px;background:rgba(255,255,255,0.07);border-radius:4px;}
+.rank-fg{height:4px;border-radius:4px;transition:width .8s ease;}
+.rank-v{font-size:11px;font-weight:700;min-width:55px;text-align:right;}
+
+/* ── PROG BARS ──────────────────────────────── */
+.prog{display:flex;flex-direction:column;gap:9px;}
+.prog-item .ph{display:flex;justify-content:space-between;margin-bottom:3px;}
+.prog-name{font-size:11.5px;font-weight:600;}
+.prog-pct{font-size:11.5px;font-weight:700;}
+.prog-track{height:6px;background:rgba(255,255,255,0.07);border-radius:6px;overflow:hidden;}
+.prog-fill{height:6px;border-radius:6px;transition:width .9s ease;}
+
+/* ── MODAL ──────────────────────────────────── */
+.modal-ov{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,0.7);
+  align-items:flex-end;justify-content:center;
+}
+.modal-ov.open{display:flex;}
+@media(min-width:500px){.modal-ov{align-items:center;}}
+.modal{
+  background:#131929;
+  border:1px solid rgba(59,130,246,0.3);
+  border-radius:var(--r) var(--r) 0 0;
+  padding:22px 20px 32px;
+  width:100%;max-width:460px;
+  position:relative;
+  animation:slideUp .25s ease;
+}
+@media(min-width:500px){.modal{border-radius:var(--r);padding:22px 20px;}}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-close{
+  position:absolute;top:12px;right:12px;
+  width:28px;height:28px;border-radius:50%;
+  border:none;background:rgba(255,255,255,0.07);
+  color:#fff;font-size:15px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:.15s;
+}
+.modal-close:hover{background:rgba(239,68,68,0.2);}
+.modal-drag{
+  width:40px;height:4px;border-radius:4px;
+  background:rgba(255,255,255,0.15);margin:0 auto 16px;
+}
+.modal-title{font-size:17px;font-weight:800;margin-bottom:2px;}
+.modal-sub{font-size:11px;color:var(--muted);margin-bottom:16px;}
+.modal-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 0;border-bottom:1px solid var(--border);
+}
+.modal-row:last-of-type{border:none;}
+.modal-k{font-size:11.5px;color:var(--muted);}
+.modal-v{font-size:13px;font-weight:700;}
+.modal-gauge{margin-top:12px;}
+.modal-glabel{font-size:10px;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px;}
+.modal-gtrack{height:8px;background:rgba(255,255,255,0.06);border-radius:6px;overflow:hidden;}
+.modal-gfill{height:8px;border-radius:6px;transition:width .9s ease;}
+
+
+/* ── FOOTER ─────────────────────────────────── */
+.footer{
+  text-align:center;padding:16px;
+  border-top:1px solid var(--border);
+  font-size:11px;color:var(--muted);
+}
+.footer strong{color:#fff;}
+.wpp{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:8px;padding:8px 16px;
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  color:#000;font-weight:700;font-size:12px;
+  border-radius:var(--r2);text-decoration:none;
+  box-shadow:0 3px 16px rgba(34,197,94,0.3);
+}
+
+/* ── PRINT ──────────────────────────────────── */
+@media print{
+  .header,.nav,.fab,.modal-ov,.filtro-bar,.chip-row{display:none!important;}
+  .view{display:block!important;}
+  body{background:#fff;color:#000;}
+  .cc,.kpi,.tbl-card,.insight,.cd{border:1px solid #ddd;background:#fff;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="header-logo">📊</div>
+      <div class="header-texts">
+        <div class="header-title">BI Intelligence - Encontro de Casais - Equipe Azul 2025/2026</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="header-date-pill" id="dataHoje"></span>
+      <span class="header-live">AO VIVO</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="setView('home',this)">🏠 Início</button>
+  <button class="nav-btn" onclick="setView('graficos',this)">📈 Gráficos</button>
+  <button class="nav-btn" onclick="setView('analise',this)">🤖 Análises</button>
+  <button class="nav-btn" onclick="setView('historico',this)">📋 Histórico</button>
+</nav>
+
+<!-- MODAL -->
+<div class="modal-ov" id="modalOv" onclick="closeModalOv(event)">
+  <div class="modal">
+    <div class="modal-drag"></div>
+    <button class="modal-close" onclick="fecharModal()">✕</button>
+    <div class="modal-title" id="mTitle"></div>
+    <div class="modal-sub" id="mSub"></div>
+    <div class="modal-row"><span class="modal-k">📅 Data</span><span class="modal-v" id="mData"></span></div>
+    <div class="modal-row"><span class="modal-k">👥 Participantes</span><span class="modal-v" id="mPess"></span></div>
+    <div class="modal-row"><span class="modal-k">💰 Receita</span><span class="modal-v" id="mVal"></span></div>
+    <div class="modal-row"><span class="modal-k">💵 Ticket Médio</span><span class="modal-v" id="mTkt"></span></div>
+    <div class="modal-row"><span class="modal-k">🎯 Ocupação</span><span class="modal-v" id="mOcup"></span></div>
+    <div class="modal-row"><span class="modal-k">🏅 Ranking Receita</span><span class="modal-v" id="mRank"></span></div>
+    <div class="modal-gauge">
+      <div class="modal-glabel">Taxa de Ocupação</div>
+      <div class="modal-gtrack"><div class="modal-gfill" id="mFill"></div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════ VIEW: HOME ═══════ -->
+<div class="view active" id="view-home">
+
+  <!-- COUNTDOWN -->
+  <div style="padding:12px 12px 0;">
+    <div class="cd">
+      <div class="cd-title">⏱ Próximo Encontro</div>
+      <div class="cd-name" id="cdName">—</div>
+      <div class="cd-row">
+        <div class="cd-box"><div class="cd-num" id="cdD">--</div><div class="cd-lab">Dias</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdH">--</div><div class="cd-lab">Horas</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdM">--</div><div class="cd-lab">Min</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdS">--</div><div class="cd-lab">Seg</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:0 12px;">
+
+    <div class="sec">KPIs Principais</div>
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="sec">Análise Automática</div>
+    <div class="insight" id="insightHome"></div>
+
+    <div class="sec">Participantes por Encontro</div>
+    <div class="cc">
+      <div class="cc-head">
+        <div><div class="cc-title">Participantes</div><div class="cc-sub">Capacidade máx: 22 pessoas</div></div>
+        <span class="cc-badge g">BARRAS</span>
+      </div>
+      <div class="cc-wrap" style="height:220px;"><canvas id="g1"></canvas></div>
+    </div>
+
+    <div class="sec">Evolução da Receita</div>
+    <div class="cc">
+      <div class="cc-head">
+        <div><div class="cc-title">Receita</div><div class="cc-sub">Por evento (R$)</div></div>
+        <span class="cc-badge b">LINHA</span>
+      </div>
+      <div class="cc-wrap" style="height:220px;"><canvas id="g2"></canvas></div>
+    </div>
+
+    <div class="sec">Distribuição por Casal</div>
+    <div class="cc">
+      <div class="cc-head">
+        <div><div class="cc-title">Participantes por Casal</div><div class="cc-sub">Percentual acumulado</div></div>
+        <span class="cc-badge y">DONUT</span>
+      </div>
+      <div class="cc-wrap" style="height:240px;"><canvas id="g3"></canvas></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════ VIEW: GRÁFICOS ═══════ -->
+<div class="view" id="view-graficos">
+  <div style="padding:0 12px;">
+
+    <div class="sec">Candlestick · Desempenho Financeiro</div>
+    <div class="cc">
+      <div class="cc-head">
+        <div><div class="cc-title">Candlestick</div><div class="cc-sub">Verde = acima da média · Vermelho = abaixo</div></div>
+        <span class="cc-badge c">CANDLE</span>
+      </div>
+      <div class="cc-wrap" style="height:250px;"><canvas id="gCandle"></canvas></div>
+    </div>
+
+    <div class="sec">Análises Avançadas</div>
+    <div class="grid2">
+      <div class="cc">
+        <div class="cc-head">
+          <div><div class="cc-title">Radar de Desempenho</div><div class="cc-sub">Receita vs Ocupação</div></div>
+          <span class="cc-badge c">RADAR</span>
+        </div>
+        <div class="cc-wrap" style="height:220px;"><canvas id="g4"></canvas></div>
+      </div>
+
+      <div class="cc">
+        <div class="cc-head">
+          <div><div class="cc-title">Ticket Médio por Casal</div><div class="cc-sub">R$/participante</div></div>
+          <span class="cc-badge p">BARRAS</span>
+        </div>
+        <div class="cc-wrap" style="height:220px;"><canvas id="g5"></canvas></div>
+      </div>
+
+      <div class="cc">
+        <div class="cc-head">
+          <div><div class="cc-title">Receita × Participantes</div><div class="cc-sub">Tamanho = ocupação</div></div>
+          <span class="cc-badge y">BUBBLE</span>
+        </div>
+        <div class="cc-wrap" style="height:220px;"><canvas id="g6"></canvas></div>
+      </div>
+
+      <div class="cc">
+        <div class="cc-head">
+          <div><div class="cc-title">Receita Acumulada</div><div class="cc-sub">Crescimento do ciclo</div></div>
+          <span class="cc-badge b">ÁREA</span>
+        </div>
+        <div class="cc-wrap" style="height:220px;"><canvas id="g7"></canvas></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════ VIEW: ANÁLISES ═══════ -->
+<div class="view" id="view-analise">
+  <div style="padding:0 12px;">
+
+    <div class="sec">Análise Automática Detalhada</div>
+    <div class="insight" id="insightDetail"></div>
+
+    <div class="sec">Ranking por Receita</div>
+    <div class="cc" style="padding:14px 12px;">
+      <div class="rank-list" id="rankReceita"></div>
+    </div>
+
+    <div class="sec">Ranking por Participantes</div>
+    <div class="cc" style="padding:14px 12px;">
+      <div class="rank-list" id="rankPessoas"></div>
+    </div>
+
+    <div class="sec">Ocupação por Casal</div>
+    <div class="cc" style="padding:14px 12px;">
+      <div class="prog" id="progOcup"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════ VIEW: HISTÓRICO ═══════ -->
+<div class="view" id="view-historico">
+  <div style="padding:0 12px;">
+
+    <div class="sec">Filtros</div>
+    <div class="filtro-bar">
+      <span class="filtro-label">Casal:</span>
+      <select id="filtroSel" onchange="filtrar()">
+        <option value="todos">Todos os casais</option>
+      </select>
+    </div>
+    <div class="chip-row" style="margin-bottom:10px;">
+      <span class="chip active" onclick="setChip(this,'todos')">Todos</span>
+      <span class="chip" onclick="setChip(this,'realizados')">✅ Realizados</span>
+      <span class="chip" onclick="setChip(this,'pendentes')">⏳ Pendentes</span>
+    </div>
+
+    <div class="tbl-card">
+      <div class="tbl-head">
+        <div class="tbl-title">📋 Todos os Encontros</div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <input type="text" class="tbl-search" id="tblSearch" placeholder="🔍 Buscar…" oninput="renderTabela()">
+          <span class="tbl-count" id="tblCount">—</span>
+        </div>
+      </div>
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th onclick="sortCol(0)">#</th>
+              <th onclick="sortCol(1)">Data</th>
+              <th onclick="sortCol(2)">Casal</th>
+              <th onclick="sortCol(3)">Pess.</th>
+              <th onclick="sortCol(4)">Receita</th>
+              <th onclick="sortCol(5)">Ticket</th>
+              <th onclick="sortCol(6)">Ocup.</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div style="font-size:15px;font-weight:800;color:#fff;margin-bottom:2px;">Jailson Web Developer 🚀</div>
+  <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">📍 Barra de São Francisco — ES</div>
+  <a href="https://wa.me/55279995787497" target="_blank" class="wpp">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 32 32" fill="none" style="flex-shrink:0;">
+      <circle cx="16" cy="16" r="16" fill="#25D366"/>
+      <path d="M23.5 8.5C21.6 6.6 19.1 5.5 16.4 5.5C10.8 5.5 6.3 10 6.3 15.6C6.3 17.5 6.8 19.3 7.7 20.9L6.2 26L11.5 24.5C13 25.3 14.7 25.8 16.4 25.8C22 25.8 26.5 21.3 26.5 15.7C26.5 13 25.4 10.4 23.5 8.5ZM16.4 24C14.8 24 13.3 23.6 12 22.8L11.6 22.6L8.4 23.5L9.3 20.4L9.1 20C8.2 18.6 7.8 17 7.8 15.6C7.8 10.8 11.7 6.9 16.5 6.9C18.8 6.9 20.9 7.8 22.5 9.4C24.1 11 25 13.2 25 15.7C25 20.5 21.2 24 16.4 24ZM21.2 18C20.9 17.8 19.5 17.1 19.2 17C19 16.9 18.8 16.9 18.7 17.1C18.5 17.4 17.9 18 17.8 18.2C17.6 18.4 17.5 18.4 17.2 18.2C16.9 18.1 15.9 17.7 14.7 16.7C13.8 15.9 13.2 14.9 13 14.6C12.9 14.3 13 14.2 13.2 14C13.3 13.9 13.5 13.7 13.7 13.5C13.8 13.4 13.9 13.2 14 13.1C14.1 12.9 14 12.7 14 12.6C13.9 12.4 13.3 11 13.1 10.5C12.9 10 12.6 10.1 12.4 10.1H11.9C11.7 10.1 11.4 10.2 11.2 10.4C10.9 10.7 10.2 11.4 10.2 12.8C10.2 14.2 11.2 15.6 11.4 15.8C11.5 16 13.2 18.6 15.8 19.8C16.4 20.1 16.9 20.3 17.3 20.4C17.9 20.6 18.5 20.6 18.9 20.5C19.4 20.4 20.4 19.8 20.6 19.1C20.8 18.5 20.8 17.9 20.7 17.8C20.7 17.6 20.5 17.5 20.2 17.3L21.2 18Z" fill="white"/>
+    </svg>
+    Falar no WhatsApp
+  </a>
+  <div style="margin-top:12px;font-size:10px;color:rgba(255,255,255,0.2);">Equipe Azul · Encontro de Casais 2025/2026</div>
+</footer>
+
+<script>
+/* ═══════════════ DATA ═══════════════ */
+const CAP=22;
+const EV=[
+  {data:"2025-08-26",casais:"Lilson & Lígia",       pessoas:18, valor:520.00},
+  {data:"2025-09-29",casais:"Marcelo & Rosângela",  pessoas:20, valor:320.00},
+  {data:"2025-10-28",casais:"Josias & Ozília",      pessoas:20, valor:430.00},
+  {data:"2025-11-11",casais:"Neemias & Ivanete",    pessoas:16, valor:410.09},
+  {data:"2025-12-02",casais:"Tarcísio & Lorraine",  pessoas:22, valor:495.00},
+  {data:"2026-02-10",casais:"Roberto & Lara",       pessoas:14, valor:190.00},
+  {data:"2026-03-24",casais:"Jailson & Valéria",    pessoas:16, valor:266.00},
+  {data:"2026-04-28",casais:"Bruno & Débora",       pessoas:18, valor:355.10},
+  {data:"2026-05-12",casais:"Davi & Miriã",         pessoas:16, valor:390.00},
+  {data:"2026-06-02",casais:"Ivanildo & Elizete",   pessoas:0,  valor:0},
+  {data:"2026-06-23",casais:"Thiago & Jamylle",     pessoas:0,  valor:0},
+];
+
+/* ═══════════════ CORES ═══════════════ */
+const CL=[
+  '#3b82f6','#22c55e','#f59e0b','#06b6d4',
+  '#8b5cf6','#ec4899','#ef4444','#14b8a6',
+  '#f97316','#a78bfa','#34d399','#60a5fa'
+];
+
+/* ═══════════════ STATE ═══════════════ */
+let dados=[...EV];
+let chipMode='todos';
+let charts={};
+let sc=-1,sd=1;
+
+/* ═══════════════ HELPERS ═══════════════ */
+const fmt=d=>new Date(d+'T00:00:00').toLocaleDateString('pt-BR');
+const fmtR=v=>'R$ '+v.toFixed(2).replace('.',',');
+const sn=c=>c.split(' & ')[0];
+const cl=i=>CL[i%CL.length];
+const destroyAll=()=>{Object.values(charts).forEach(c=>c&&c.destroy());charts={};};
+
+/* chart.js defaults */
+Chart.defaults.font.family="'Inter',sans-serif";
+Chart.defaults.color='rgba(255,255,255,0.45)';
+
+const BO={
+  responsive:true,maintainAspectRatio:false,
+  animation:{duration:650,easing:'easeInOutCubic'},
+  plugins:{
+    legend:{labels:{color:'rgba(255,255,255,0.6)',font:{size:10},boxWidth:9,padding:10}},
+    tooltip:{
+      backgroundColor:'rgba(9,13,26,0.97)',titleColor:'#fff',
+      bodyColor:'rgba(255,255,255,0.7)',
+      borderColor:'rgba(59,130,246,0.4)',borderWidth:1,
+      padding:11,cornerRadius:8,
+    }
+  }
+};
+const AX={
+  grid:{color:'rgba(255,255,255,0.05)'},
+  ticks:{color:'rgba(255,255,255,0.42)',font:{size:10}}
+};
+
+/* ═══════════════ DATE HEADER ═══════════════ */
+document.getElementById('dataHoje').textContent=
+  new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+
+/* ═══════════════ VIEWS ═══════════════ */
+function setView(v,btn){
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  document.getElementById('view-'+v).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+}
+
+/* ═══════════════ COUNTDOWN ═══════════════ */
+function tickCD(){
+  const prox=EV.find(e=>e.pessoas===0);
+  if(!prox)return;
+  document.getElementById('cdName').textContent=prox.casais+' · '+fmt(prox.data);
+  const t=new Date(prox.data+'T19:00:00').getTime()-Date.now();
+  if(t<=0){['cdD','cdH','cdM','cdS'].forEach(id=>document.getElementById(id).textContent='00');return;}
+  const d=Math.floor(t/86400000),h=Math.floor(t%86400000/3600000),
+        m=Math.floor(t%3600000/60000),s=Math.floor(t%60000/1000);
+  document.getElementById('cdD').textContent=String(d).padStart(2,'0');
+  document.getElementById('cdH').textContent=String(h).padStart(2,'0');
+  document.getElementById('cdM').textContent=String(m).padStart(2,'0');
+  document.getElementById('cdS').textContent=String(s).padStart(2,'0');
+}
+tickCD();setInterval(tickCD,1000);
+
+/* ═══════════════ FILTER ═══════════════ */
+const fsel=document.getElementById('filtroSel');
+[...new Set(EV.map(e=>e.casais))].forEach(c=>{
+  fsel.innerHTML+=`<option value="${c}">${c}</option>`;
+});
+function filtrar(){
+  const v=fsel.value;
+  let base=chipMode==='realizados'?EV.filter(e=>e.pessoas>0):
+           chipMode==='pendentes'?EV.filter(e=>e.pessoas===0):[...EV];
+  dados=v==='todos'?base:base.filter(e=>e.casais===v);
+  renderAll();
+}
+function setChip(el,m){
+  chipMode=m;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');filtrar();
+}
+
+/* ═══════════════ MODAL ═══════════════ */
+function abrirModal(e){
+  if(!e||e.pessoas===0)return;
+  const rl=[...EV].filter(x=>x.pessoas>0).sort((a,b)=>b.valor-a.valor);
+  const rank=rl.findIndex(x=>x.casais===e.casais)+1;
+  const tkt=e.valor/e.pessoas;
+  const ocup=e.pessoas/CAP*100;
+  document.getElementById('mTitle').textContent=e.casais;
+  document.getElementById('mSub').textContent='Encontro realizado em '+fmt(e.data);
+  document.getElementById('mData').textContent=fmt(e.data);
+  document.getElementById('mPess').textContent=e.pessoas+' / '+CAP+' participantes';
+  document.getElementById('mVal').textContent=fmtR(e.valor);
+  document.getElementById('mTkt').textContent=fmtR(tkt)+'/pessoa';
+  document.getElementById('mOcup').textContent=ocup.toFixed(1)+'%';
+  document.getElementById('mRank').textContent='#'+rank+' de '+rl.length;
+  const fill=document.getElementById('mFill');
+  fill.style.width='0%';
+  fill.style.background=ocup>=80?'var(--green)':ocup>=60?'var(--gold)':'var(--red)';
+  setTimeout(()=>fill.style.width=ocup.toFixed(1)+'%',60);
+  document.getElementById('modalOv').classList.add('open');
+}
+function fecharModal(){document.getElementById('modalOv').classList.remove('open');}
+function closeModalOv(ev){if(ev.target===document.getElementById('modalOv'))fecharModal();}
+
+/* ═══════════════ KPIs ═══════════════ */
+function renderKPIs(r){
+  const total=r.reduce((s,e)=>s+e.valor,0);
+  const pTotal=r.reduce((s,e)=>s+e.pessoas,0);
+  const media=r.length?pTotal/r.length:0;
+  const ocup=media/CAP*100;
+  const ticket=pTotal?total/pTotal:0;
+  const best=r.reduce((a,b)=>b.valor>a.valor?b:a,r[0]||{casais:'—',valor:0});
+  const tend=r.length>=2?((r[r.length-1].valor-r[r.length-2].valor)/r[r.length-2].valor*100):0;
+
+  const kpis=[
+    {icon:'💰',label:'Total',val:fmtR(total),cls:'',sub:r.length+' realizados',bar:Math.min(total/4000*100,100),fill:'var(--green)'},
+    {icon:'👥',label:'Média',val:media.toFixed(0),cls:'blue',sub:'de '+CAP+' vagas',bar:media/CAP*100,fill:'var(--blue)'},
+    {icon:'🎯',label:'Ocupação',val:ocup.toFixed(1)+'%',cls:'cyan',sub:ocup>=80?'✅ Excelente':'📈 Crescendo',bar:ocup,fill:'var(--cyan)'},
+    {icon:'💵',label:'Ticket',val:fmtR(ticket),cls:'gold',sub:'por pessoa',bar:Math.min(ticket/40*100,100),fill:'var(--gold)'},
+    {icon:'🏆',label:'Campeão',val:best?sn(best.casais):'—',cls:'violet',sub:best?fmtR(best.valor):'—',bar:best?best.valor/600*100:0,fill:'var(--violet)'},
+    {icon:'📈',label:'Tendência',val:(tend>=0?'+':'')+tend.toFixed(1)+'%',cls:tend>=0?'':'blue',sub:'vs anterior',bar:Math.min(Math.abs(tend),100),fill:tend>=0?'var(--green)':'var(--red)'},
+  ];
+
+  document.getElementById('kpiGrid').innerHTML=kpis.map(k=>`
+    <div class="kpi">
+      <span class="kpi-icon">${k.icon}</span>
+      <div class="kpi-label">${k.label}</div>
+      <div class="kpi-val ${k.cls}">${k.val}</div>
+      <div class="kpi-sub">${k.sub}</div>
+      <div class="kpi-bar"><div class="kpi-bar-fill" style="width:${k.bar.toFixed(0)}%;background:${k.fill}"></div></div>
+    </div>`).join('');
+
+  return {total,pTotal,media,ocup,ticket,best,tend,r};
+}
+
+/* ═══════════════ INSIGHT ═══════════════ */
+function renderInsight(stats,r){
+  const {total,ocup,ticket,best}=stats;
+  const pend=EV.filter(e=>e.pessoas===0);
+  const proj=total+(total/r.length)*pend.length;
+  const tend=stats.tend;
+  const txt=`<strong>🤖 Análise:</strong> A Equipe Azul realizou <strong>${r.length} encontros</strong> com receita total de
+    <strong>${fmtR(total)}</strong> e ocupação média de <strong>${ocup.toFixed(1)}%</strong>.
+    O destaque é <strong>${best?.casais}</strong> com ${fmtR(best?.valor||0)}.
+    ${pend.length>0?`Restam <strong>${pend.length} encontros</strong> · Projeção final: <strong>${fmtR(proj)}</strong>.`:'🎉 Ciclo concluído!'}`;
+
+  const chips=`
+    <div class="insight-chips">
+      <span class="i-chip ${ocup>=80?'g':'y'}">${ocup>=80?'✅ Ocupação Ótima':'⚠️ Ocupação Média'}</span>
+      <span class="i-chip ${tend>=0?'g':'r'}">${tend>=0?'📈 Tendência Alta':'📉 Tendência Baixa'}</span>
+      <span class="i-chip b">🎯 ${r.length} de ${EV.length} realizados</span>
+      <span class="i-chip y">💵 Ticket: ${fmtR(ticket)}</span>
+    </div>`;
+
+  document.getElementById('insightHome').innerHTML=txt+chips;
+
+  const maiorQueda=r.reduce((a,b)=>b.valor<a.valor?b:a,r[0]||{casais:'—',valor:0});
+  const var2025=r.filter(e=>e.data.startsWith('2025')).reduce((s,e)=>s+e.valor,0);
+  const var2026=r.filter(e=>e.data.startsWith('2026')).reduce((s,e)=>s+e.valor,0);
+
+  document.getElementById('insightDetail').innerHTML=
+    `<strong>📊 Análise Completa:</strong><br><br>
+    <strong>Ciclo 2025:</strong> ${r.filter(e=>e.data.startsWith('2025')).length} encontros · ${fmtR(var2025)}<br>
+    <strong>Ciclo 2026:</strong> ${r.filter(e=>e.data.startsWith('2026')).length} encontros · ${fmtR(var2026)}<br>
+    <strong>Total de presenças:</strong> ${stats.pTotal} participantes confirmados<br>
+    <strong>Projeção final:</strong> ${fmtR(proj)} com todos os ${EV.length} encontros
+    <div class="insight-chips">
+      <span class="i-chip g">🏆 ${best?.casais} · ${fmtR(best?.valor||0)}</span>
+      <span class="i-chip b">📅 ${pend.length} encontros restantes</span>
+      <span class="i-chip y">📦 Projeção ${fmtR(proj)}</span>
+    </div>`;
+}
+
+/* ═══════════════ RANKING ═══════════════ */
+function renderRanking(r){
+  const sR=[...r].sort((a,b)=>b.valor-a.valor);
+  const maxV=sR[0]?.valor||1;
+  const medals=['rgba(245,158,11,0.25)','rgba(180,180,180,0.18)','rgba(180,100,50,0.18)'];
+  const medalC=['#f59e0b','#9ca3af','#cd7f32'];
+
+  document.getElementById('rankReceita').innerHTML=sR.map((e,i)=>`
+    <div class="rank-item" onclick='abrirModal(${JSON.stringify(e)})'>
+      <div class="rank-n" style="background:${medals[i]||'rgba(255,255,255,0.06)'};color:${medalC[i]||'var(--muted)'}">${i+1}</div>
+      <div class="rank-info"><div class="rank-name">${e.casais}</div><div class="rank-sub">${fmt(e.data)}</div></div>
+      <div class="rank-bar-w"><div class="rank-bg"><div class="rank-fg" style="width:${(e.valor/maxV*100).toFixed(0)}%;background:${cl(i)}"></div></div></div>
+      <div class="rank-v" style="color:${cl(i)}">${fmtR(e.valor)}</div>
+    </div>`).join('');
+
+  const sP=[...r].sort((a,b)=>b.pessoas-a.pessoas);
+  const maxP=sP[0]?.pessoas||1;
+  document.getElementById('rankPessoas').innerHTML=sP.map((e,i)=>`
+    <div class="rank-item" onclick='abrirModal(${JSON.stringify(e)})'>
+      <div class="rank-n" style="background:${medals[i]||'rgba(255,255,255,0.06)'};color:${medalC[i]||'var(--muted)'}">${i+1}</div>
+      <div class="rank-info"><div class="rank-name">${e.casais}</div><div class="rank-sub">${e.pessoas} participantes</div></div>
+      <div class="rank-bar-w"><div class="rank-bg"><div class="rank-fg" style="width:${(e.pessoas/maxP*100).toFixed(0)}%;background:${cl(i+3)}"></div></div></div>
+      <div class="rank-v" style="color:${cl(i+3)}">${e.pessoas}/${CAP}</div>
+    </div>`).join('');
+
+  const sO=[...r].sort((a,b)=>b.pessoas/CAP-a.pessoas/CAP);
+  document.getElementById('progOcup').innerHTML=sO.map(e=>{
+    const p=(e.pessoas/CAP*100).toFixed(1);
+    const c=p>=90?'var(--green)':p>=70?'var(--gold)':'var(--red)';
+    return`<div class="prog-item">
+      <div class="ph"><span class="prog-name">${sn(e.casais)}</span><span class="prog-pct" style="color:${c}">${p}%</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:${p}%;background:${c}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+/* ═══════════════ TABLE ═══════════════ */
+function renderTabela(){
+  const q=(document.getElementById('tblSearch')?.value||'').toLowerCase();
+  let rows=[...dados];
+  if(q)rows=rows.filter(e=>e.casais.toLowerCase().includes(q)||fmt(e.data).includes(q));
+  if(sc>=0){
+    rows.sort((a,b)=>{
+      const F=e=>[0,e.data,e.casais,e.pessoas,e.valor,e.pessoas?e.valor/e.pessoas:0,e.pessoas/CAP*100];
+      const va=F(a)[sc],vb=F(b)[sc];
+      return(va>vb?1:va<vb?-1:0)*sd;
+    });
+  }
+  document.getElementById('tblCount').textContent=rows.length+' registros';
+  document.getElementById('tbody').innerHTML=rows.map((e,i)=>{
+    const done=e.pessoas>0;
+    const op=e.pessoas/CAP*100;
+    const tkt=done?e.valor/e.pessoas:0;
+    const cls=op>=80?'h':op>=50?'m':'l';
+    return`<tr onclick='${done?`abrirModal(${JSON.stringify(e).replace(/'/g,'"')})`:'void(0)'}'>
+      <td style="color:var(--muted)">${i+1}</td>
+      <td>${fmt(e.data)}</td>
+      <td style="font-weight:600;text-align:left">${e.casais}</td>
+      <td>${done?e.pessoas:'<span style="color:var(--muted)">—</span>'}</td>
+      <td style="color:var(--green);font-weight:700">${done?fmtR(e.valor):'<span style="color:var(--muted)">—</span>'}</td>
+      <td>${done?fmtR(tkt):'—'}</td>
+      <td>${done?`<span class="tag ${cls}">${op.toFixed(1)}%</span>`:'—'}</td>
+      <td>${done?'<span class="tag h">✅</span>':'<span class="tag p">⏳</span>'}</td>
+    </tr>`;
+  }).join('');
+}
+
+function sortCol(col){
+  document.querySelectorAll('th').forEach(t=>{t.classList.remove('asc','desc');});
+  if(sc===col)sd*=-1;else{sc=col;sd=1;}
+  const ths=document.querySelectorAll('th');
+  if(ths[col])ths[col].classList.add(sd===1?'asc':'desc');
+  renderTabela();
+}
+
+/* ═══════════════ CHARTS ═══════════════ */
+function buildCharts(r){
+  const labs=r.map(e=>sn(e.casais));
+  const vals=r.map(e=>e.valor);
+  const pess=r.map(e=>e.pessoas);
+  const ocups=r.map(e=>+(e.pessoas/CAP*100).toFixed(1));
+  const tkts=r.map(e=>e.pessoas?+(e.valor/e.pessoas).toFixed(2):0);
+
+  /* 1 BAR participantes */
+  const g1el=document.getElementById('g1');
+  if(g1el) charts.g1=new Chart(g1el,{
+    type:'bar',
+    data:{labels:labs,datasets:[{
+      label:'Participantes',
+      data:pess,
+      backgroundColor:r.map((_,i)=>cl(i)+'bb'),
+      borderColor:r.map((_,i)=>cl(i)),
+      borderWidth:1.5,borderRadius:6,borderSkipped:false,
+    }]},
+    options:{...BO,
+      plugins:{...BO.plugins,legend:{display:false},
+        tooltip:{...BO.plugins.tooltip,callbacks:{
+          afterLabel:it=>`Ocupação: ${(it.raw/CAP*100).toFixed(1)}%`
+        }}
+      },
+      scales:{
+        x:{...AX,ticks:{...AX.ticks,maxRotation:45}},
+        y:{...AX,beginAtZero:true,max:CAP+4,ticks:{...AX.ticks,callback:v=>v+' pess.'}},
+      },
+      onClick:(_,els)=>{if(els[0])abrirModal(r[els[0].index]);}
+    }
+  });
+
+  /* 2 LINE receita */
+  const g2el=document.getElementById('g2');
+  if(g2el) charts.g2=new Chart(g2el,{
+    type:'line',
+    data:{labels:labs,datasets:[
+      {label:'Receita (R$)',data:vals,borderColor:'#3b82f6',
+       backgroundColor:'rgba(59,130,246,0.10)',fill:true,
+       tension:.45,pointRadius:5,pointHoverRadius:9,
+       pointBackgroundColor:r.map((_,i)=>cl(i)),
+      },
+      {label:'Acumulada',data:vals.reduce((a,v,i)=>[...a,+(a[i-1]||0)+v],[]),
+       borderColor:'#22c55e',borderDash:[5,3],
+       backgroundColor:'transparent',fill:false,tension:.35,
+       pointRadius:4,pointHoverRadius:7,
+      },
+    ]},
+    options:{...BO,
+      scales:{
+        x:{...AX,ticks:{...AX.ticks,maxRotation:45}},
+        y:{...AX,beginAtZero:true,ticks:{...AX.ticks,callback:v=>'R$'+v}},
+      },
+      onClick:(_,els)=>{if(els[0])abrirModal(r[els[0].index]);}
+    }
+  });
+
+  /* 3 DOUGHNUT */
+  const g3el=document.getElementById('g3');
+  if(g3el) charts.g3=new Chart(g3el,{
+    type:'doughnut',
+    data:{labels:labs,datasets:[{
+      data:pess,
+      backgroundColor:r.map((_,i)=>cl(i)+'cc'),
+      borderColor:r.map((_,i)=>cl(i)),
+      borderWidth:1.5,hoverOffset:10,
+    }]},
+    options:{...BO,cutout:'62%',
+      plugins:{...BO.plugins,legend:{
+        position:'right',
+        labels:{color:'rgba(255,255,255,0.6)',font:{size:9},boxWidth:8,padding:8}
+      }},
+      onClick:(_,els)=>{if(els[0])abrirModal(r[els[0].index]);}
+    }
+  });
+
+  /* CANDLE */
+  const gcEl=document.getElementById('gCandle');
+  if(gcEl){
+    const now=Date.now();
+    const avgV=vals.reduce((a,b)=>a+b,0)/(vals.length||1);
+    const cd=r.map((e,i)=>{
+      const o=+(e.pessoas/CAP*100)*4.8;
+      const c=+(e.valor/(e.pessoas||1))*2.1;
+      const h=Math.max(o,c)+5+i*0.4;
+      const l=Math.max(0,Math.min(o,c)-4);
+      return{x:now-(r.length-i)*20*24*3600*1000,o,h,l,c};
+    });
+    charts.candle=new Chart(gcEl,{
+      type:'candlestick',
+      data:{datasets:[{
+        label:'Desempenho',
+        data:cd,
+        color:{up:'rgba(34,197,94,0.88)',down:'rgba(239,68,68,0.88)',unchanged:'rgba(255,255,255,0.5)'},
+        borderColor:{up:'#22c55e',down:'#ef4444',unchanged:'rgba(255,255,255,0.7)'},
+      }]},
+      options:{...BO,
+        plugins:{...BO.plugins,legend:{display:false},
+          tooltip:{...BO.plugins.tooltip,callbacks:{
+            title:items=>r[items[0].dataIndex]?.casais||'',
+            label:it=>{const d=it.raw;return[`O: ${d.o?.toFixed(1)}`,`H: ${d.h?.toFixed(1)}`,`L: ${d.l?.toFixed(1)}`,`C: ${d.c?.toFixed(1)}`];}
+          }}
+        },
+        scales:{
+          x:{type:'time',time:{unit:'month'},grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'rgba(255,255,255,0.42)',maxTicksLimit:6}},
+          y:{...AX,ticks:{...AX.ticks,callback:v=>v.toFixed(0)+'pt'}}
+        }
+      }
+    });
+  }
+
+  /* 4 RADAR */
+  const g4el=document.getElementById('g4');
+  if(g4el){
+    const mx=Math.max(...vals,1);
+    charts.g4=new Chart(g4el,{
+      type:'radar',
+      data:{labels:labs,datasets:[
+        {label:'Receita(norm.)',data:vals.map(v=>+(v/mx*100).toFixed(1)),borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,0.12)',pointBackgroundColor:'#3b82f6',tension:.3},
+        {label:'Ocupação(%)', data:ocups,borderColor:'#22c55e',backgroundColor:'rgba(34,197,94,0.09)',pointBackgroundColor:'#22c55e',tension:.3},
+      ]},
+      options:{...BO,scales:{r:{
+        grid:{color:'rgba(255,255,255,0.07)'},
+        pointLabels:{color:'rgba(255,255,255,0.5)',font:{size:9}},
+        ticks:{color:'rgba(255,255,255,0.22)',backdropColor:'transparent'},
+        angleLines:{color:'rgba(255,255,255,0.06)'}
+      }}}
+    });
+  }
+
+  /* 5 BAR ticket */
+  const g5el=document.getElementById('g5');
+  if(g5el) charts.g5=new Chart(g5el,{
+    type:'bar',
+    data:{labels:labs,datasets:[{
+      label:'Ticket (R$/pess.)',
+      data:tkts,
+      backgroundColor:'rgba(236,72,153,0.55)',
+      borderColor:'#ec4899',
+      borderWidth:1.5,borderRadius:6,borderSkipped:false,
+    }]},
+    options:{...BO,
+      plugins:{...BO.plugins,legend:{display:false}},
+      scales:{
+        x:{...AX,ticks:{...AX.ticks,maxRotation:45}},
+        y:{...AX,beginAtZero:true,ticks:{...AX.ticks,callback:v=>'R$'+v}},
+      },
+      onClick:(_,els)=>{if(els[0])abrirModal(r[els[0].index]);}
+    }
+  });
+
+  /* 6 BUBBLE */
+  const g6el=document.getElementById('g6');
+  if(g6el) charts.g6=new Chart(g6el,{
+    type:'bubble',
+    data:{datasets:r.map((e,i)=>({
+      label:sn(e.casais),
+      data:[{x:e.pessoas,y:e.valor,r:Math.max(6,(e.pessoas/CAP)*22)}],
+      backgroundColor:cl(i)+'88',borderColor:cl(i),borderWidth:1.5,
+    }))},
+    options:{...BO,
+      scales:{
+        x:{...AX,beginAtZero:true,max:CAP+3,title:{display:true,text:'Participantes',color:'rgba(255,255,255,0.35)',font:{size:10}}},
+        y:{...AX,beginAtZero:true,ticks:{...AX.ticks,callback:v=>'R$'+v},title:{display:true,text:'Receita',color:'rgba(255,255,255,0.35)',font:{size:10}}},
+      },
+      onClick:(_,els)=>{if(els[0])abrirModal(r[els[0].datasetIndex]);}
+    }
+  });
+
+  /* 7 AREA acumulada */
+  const g7el=document.getElementById('g7');
+  if(g7el){
+    const allLabs=EV.map(e=>sn(e.casais));
+    let acc=0;
+    const acumAll=EV.map(e=>{acc+=e.valor;return+acc.toFixed(2);});
+    charts.g7=new Chart(g7el,{
+      type:'line',
+      data:{labels:allLabs,datasets:[{
+        label:'Receita Acumulada',
+        data:acumAll,
+        borderColor:'#3b82f6',
+        backgroundColor:(ctx)=>{
+          const g=ctx.chart.ctx.createLinearGradient(0,0,0,260);
+          g.addColorStop(0,'rgba(59,130,246,0.38)');
+          g.addColorStop(1,'rgba(59,130,246,0.01)');
+          return g;
+        },
+        fill:true,tension:.45,
+        pointRadius:5,pointHoverRadius:9,
+        pointBackgroundColor:EV.map(e=>e.pessoas>0?'#3b82f6':'rgba(255,255,255,0.2)'),
+      }]},
+      options:{...BO,
+        plugins:{...BO.plugins,legend:{display:false}},
+        scales:{
+          x:{...AX,ticks:{...AX.ticks,maxRotation:45}},
+          y:{...AX,beginAtZero:true,ticks:{...AX.ticks,callback:v=>'R$'+v}},
+        }
+      }
+    });
+  }
+}
+
+/* ═══════════════ EXPORT CSV ═══════════════ */
+function exportCSV(){
+  const r=EV.filter(e=>e.pessoas>0);
+  const rows=[['Data','Casal','Participantes','Receita','Ticket','Ocupacao%']];
+  r.forEach(e=>rows.push([fmt(e.data),e.casais,e.pessoas,e.valor.toFixed(2),(e.valor/e.pessoas).toFixed(2),(e.pessoas/CAP*100).toFixed(1)]));
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,﻿'+encodeURIComponent(rows.map(r=>r.join(';')).join('\n'));
+  a.download='equipe-azul.csv';a.click();
+}
+
+/* ═══════════════ RENDER ALL ═══════════════ */
+function renderAll(){
+  const r=dados.filter(e=>e.pessoas>0);
+  const stats=renderKPIs(r);
+  renderInsight(stats,r);
+  renderRanking(r);
+  renderTabela();
+  destroyAll();
+  buildCharts(r);
+}
+
+/* ═══════════════ BOOT ═══════════════ */
+renderAll();
+</script>
+</body>
+</html>
